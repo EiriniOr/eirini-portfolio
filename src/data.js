@@ -48,7 +48,7 @@ export const PROJECTS = [
     ],
     stack: [
       "Next.js 15", "TypeScript", "Tailwind CSS 4", "Supabase (Postgres + RLS + Realtime)",
-      "pgvector", "KBLab Swedish sentence-BERT", "Recharts", "dnd-kit", "Docker / OpenShift", "Vercel",
+      "pgvector", "KBLab Swedish sentence-BERT", "transformers.js (ONNX)", "Recharts", "dnd-kit", "Docker / OpenShift", "Vercel",
     ],
     links: [
       { label: "LinkedIn post", href: "https://www.linkedin.com/feed/update/urn:li:activity:7533228679976423424/" },
@@ -56,13 +56,43 @@ export const PROJECTS = [
     highlights: [
       "Idea flow with a real decision chain: employee → unit manager → verksamhetsutveckling → project, with notifications and a dialogue on every submission",
       "Project kanban with drag and drop, list view, and a simple view for staff that shows only what concerns them",
-      "Value × feasibility matrix based on the Siish value model: everyone scores separately, the card shows the average and how much people agree",
-      "Portfolio planning: a playground to test effort against capacity, decide a period, and follow projects on a roadmap with milestones and benefit follow-ups",
-      "“Finns det redan?”: a Swedish language model running in the browser (KBLab) plus word matching in Postgres finds similar needs while typing, so units join forces instead of duplicating work",
-      "Pulsen: a live overview of where things are happening across the theme's units",
-      "Anonymous “Tyck till” form with a printable QR poster per unit for patients, relatives and visitors",
-      "Benefit chain on every project (output → outcome → benefit), AI Act risk class, data types and contributors with roles",
-      "Built for the hospital: only Region Stockholm accounts, no patient data, row-level security, full export, and a container ready for Karolinska's internal cloud",
+      "Value × feasibility matrix with dot size for impact and colour by tag; hover for scores, click to open the card",
+      "Files tab with folders, SharePoint links and in-browser previews of PDF, Word and PowerPoint",
+      "Built to be handed over: versioned SQL migrations, full export and import, weekly encrypted backups, and a container ready for Karolinska's internal cloud",
+    ],
+    sections: [
+      {
+        title: "Finding ideas that already exist",
+        intro:
+          "Different units often describe the same problem in different words. Can Ban uses a Swedish language model to notice that, so people support an existing idea instead of submitting a duplicate. The computer suggests, people decide.",
+        points: [
+          "Embeddings from the National Library of Sweden's sentence-bert-swedish-cased (768 dimensions), run in the browser as an 8-bit ONNX model in a Web Worker. No text is sent to any external service.",
+          "Hybrid score: cosine similarity plus word-stem overlap from Postgres' Swedish full-text search, so “väntetiden” and “vänta” count as the same word. Vectors are stored and searched with pgvector.",
+          "“Finns det redan?” runs after a short pause in typing; a background pass embeds new and edited texts and notifies the author or the reviewers when a match is found.",
+          "A small linear adaptation on top of the model (within-class covariance normalization) tones down what differs between texts about the same thing: writing style, profession, typos, English. No retraining needed.",
+          "Evaluated on 302 synthetic texts in 33 topics, a 100-text near-duplicate stress test and a held-out set the adaptation had never seen. Every accepted or rejected suggestion is logged to tune thresholds and, later, fine-tune the model.",
+        ],
+        stats: [
+          ["Top-1: nearest text is on the same topic", "64 %", "70 %"],
+          ["Top-3", "79 %", "87 %"],
+          ["AUC, same topic vs other", "0.90", "0.95"],
+          ["Recall of “might belong to this collection”, same precision", "27 %", "54 %"],
+        ],
+        statsNote: "Held-out set, base model vs adapted. Top-1 gain +6 points, bootstrap 95 % CI +1 to +13.",
+      },
+      {
+        title: "Built for healthcare portfolio work",
+        intro:
+          "The tool follows how Karolinska assesses and follows up development work, so the board is not just a to-do list but a basis for decisions.",
+        points: [
+          "Siish value model: value, cost and feasibility scored 1–4 on the model's own criteria. Everyone scores separately; the card shows the average and how much people agree.",
+          "Benefits realisation on every project: output → outcome → benefit, with benefit owner, metric, baseline, target value and date.",
+          "Portfolio periods: test effort against capacity in a playground, decide, keep a snapshot of the decision, and follow it on a roadmap with a balance check against the strategy.",
+          "Participation by design: thumbs up to follow an idea, “Vi har det också” to add a unit to an existing card, an anonymous QR form for patients and relatives, and Pulsen showing where things happen.",
+          "Responsible by default: EU AI Act risk class and data types on each card, no patient data, data in Supabase's Stockholm region, and the permission rules enforced in the database itself.",
+          "Measured, not assumed: unit-level A/B tests compared with Welch 95 % confidence intervals, with every data collection switch off by default and enforced in the database, and a personal opt-out from research data.",
+        ],
+      },
     ],
   },
   {

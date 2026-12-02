@@ -162,6 +162,44 @@ export default function Article({ slug, origin, onClose, onOpen, openEmbed }) {
                   </>
                 )}
 
+                {s.sections?.map((sec) => (
+                  <section key={sec.title}>
+                    <h3 className="mt-10 border-t-2 border-white/80 pt-3 font-display text-xl font-bold text-white">{sec.title}</h3>
+                    {sec.intro && <p className="mt-3 leading-relaxed text-slate-300">{sec.intro}</p>}
+                    <ul className="mt-4 space-y-3">
+                      {sec.points.map((h) => (
+                        <li key={h} className="flex gap-3 text-slate-300">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {sec.stats && (
+                      <figure className="mt-5 overflow-x-auto rounded-xl border border-white/10">
+                        <table className="w-full text-sm">
+                          <thead className="bg-white/[0.04] font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                            <tr>
+                              <th className="px-4 py-2 text-left font-normal">Measure</th>
+                              <th className="px-4 py-2 text-right font-normal">Base model</th>
+                              <th className="px-4 py-2 text-right font-normal">Adapted</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {sec.stats.map(([m, a, b]) => (
+                              <tr key={m} className="border-t border-white/10">
+                                <td className="px-4 py-2 text-slate-300">{m}</td>
+                                <td className="px-4 py-2 text-right font-mono tabular-nums text-slate-400">{a}</td>
+                                <td className="px-4 py-2 text-right font-mono font-bold tabular-nums text-cyan-300">{b}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                        {sec.statsNote && <figcaption className="border-t border-white/10 px-4 py-2 text-xs text-slate-500">{sec.statsNote}</figcaption>}
+                      </figure>
+                    )}
+                  </section>
+                ))}
+
                 <h3 className="mt-10 font-mono text-[11px] uppercase tracking-widest text-slate-500">Built with</h3>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {s.stack.map((t) => (
