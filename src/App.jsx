@@ -102,7 +102,7 @@ export default function Portfolio() {
         <div className="relative z-10">
           <TopBar onSearch={() => setPalette(true)} />
           <Wordmark ready={!intro} />
-          <FrontPage />
+          <FrontPage onOpen={openStory} />
           <Stories onOpen={openStory} filter={filter} setFilter={setFilter}>
             <NowSection />
           </Stories>

@@ -24,6 +24,48 @@ export const PROFILE = {
 // ── Projects ───────────────────────────────────────────────────────────────
 export const PROJECTS = [
   {
+    kind: "Healthcare Portfolio Tool / Full-Stack Web App · Karolinska",
+    category: "Full-Stack Web Apps",
+    title: "Can Ban",
+    year: "2026",
+    badge: "new",
+    images: [
+      "/screenshots/canban/2-projekttavlan.jpg",
+      "/screenshots/canban/3-portfolj-matris.jpg",
+      "/screenshots/canban/4-roadmap.jpg",
+      "/screenshots/canban/5-pulsen.jpg",
+      "/screenshots/canban/6-finns-det-redan.jpg",
+      "/screenshots/canban/7-projektkort.jpg",
+      "/screenshots/canban/1-login.jpg",
+    ],
+    impact:
+      "A shared portfolio and kanban tool for AI and business development in Tema Akut och Reparativ Medicin (ARM) at Karolinska University Hospital, designed, built and delivered end to end as part of my work there. Every need and idea from the units lands in one place, gets assessed together on value and feasibility, and can be followed by anyone from the first sticky note to evaluation. The philosophy is simple: transparency, active participation and a shared space. Staff don't hand ideas into a black box; they see where their idea is, who is working on it, and what came out of it. The responsible people still make the decisions, but everyone can see the road.",
+    philosophy: [
+      ["Transparency", "Every need, idea and project is visible, with its stage, owner and full change history."],
+      ["Active participation", "Anyone can submit, give a thumbs up, comment and score. Patients can leave suggestions too."],
+      ["A shared space", "One board for the whole theme instead of scattered emails, Excel sheets and meetings."],
+      ["Beginning to evaluation", "An idea is followed through assessment, portfolio decision, roadmap and benefit follow-up."],
+    ],
+    stack: [
+      "Next.js 15", "TypeScript", "Tailwind CSS 4", "Supabase (Postgres + RLS + Realtime)",
+      "pgvector", "KBLab Swedish sentence-BERT", "Recharts", "dnd-kit", "Docker / OpenShift", "Vercel",
+    ],
+    links: [
+      { label: "LinkedIn post", href: "https://www.linkedin.com/feed/update/urn:li:activity:7533228679976423424/" },
+    ],
+    highlights: [
+      "Idea flow with a real decision chain: employee → unit manager → verksamhetsutveckling → project, with notifications and a dialogue on every submission",
+      "Project kanban with drag and drop, list view, and a simple view for staff that shows only what concerns them",
+      "Value × feasibility matrix based on the Siish value model: everyone scores separately, the card shows the average and how much people agree",
+      "Portfolio planning: a playground to test effort against capacity, decide a period, and follow projects on a roadmap with milestones and benefit follow-ups",
+      "“Finns det redan?”: a Swedish language model running in the browser (KBLab) plus word matching in Postgres finds similar needs while typing, so units join forces instead of duplicating work",
+      "Pulsen: a live overview of where things are happening across the theme's units",
+      "Anonymous “Tyck till” form with a printable QR poster per unit for patients, relatives and visitors",
+      "Benefit chain on every project (output → outcome → benefit), AI Act risk class, data types and contributors with roles",
+      "Built for the hospital: only Region Stockholm accounts, no patient data, row-level security, full export, and a container ready for Karolinska's internal cloud",
+    ],
+  },
+  {
     kind: "AI Research Project",
     category: "Data Science & ML",
     title: "FairGATDANN: Fairness-Aware Graph Attention & Domain-Adversarial Network for ICU Mortality",
@@ -594,15 +636,14 @@ export const NOW = {
 };
 
 export const UPCOMING = {
-  role: "Analytiker",
+  roles: ["Verksamhetsutvecklare", "Data Scientist", "Data Analyst", "Product Engineer"],
   org: "Karolinska University Hospital",
   via: "Korta vägen",
-  viaNote: "Korta vägen is a programme for internationally educated academics that leads into a work placement (praktik) in Sweden.",
   unit: "Tema Akut och Reparativ Medicin",
   start: "2026-10-12T08:00:00+02:00",
   end: "2027-03-05T17:00:00+01:00",
   summary:
-    "From analyses to determining what personnel the units need — and every action that streamlines the processes that end up saving lives.",
+    "Analyses, staffing needs and process improvement in the hospital's acute flows, plus Can Ban, a shared portfolio tool delivered end to end.",
   context: "Tema ARM's ~1,700 staff sit at the heart of the hospital's acute patient flows.",
 };
 
@@ -619,6 +660,7 @@ export const MEDIA = {
   code: { label: "Code", short: "CODE", icon: "</>" },
   read: { label: "Paper / PDF", short: "READ", icon: "¶" },
   shots: { label: "Screenshots", short: "SHOTS", icon: "▣" },
+  post: { label: "LinkedIn post", short: "POST", icon: "in" },
   app: { label: "Download", short: "APP", icon: "↓" },
   private: { label: "Confidential", short: "PRIVATE", icon: "◐" },
 };
@@ -626,6 +668,7 @@ export const MEDIA = {
 export function linkMedia(l) {
   const h = l.href || "";
   const lab = l.label.toLowerCase();
+  if (h.includes("linkedin.com")) return "post";
   if (h.includes("github.com") && !h.includes("/releases")) return "code";
   if (h.includes("/releases") || lab.includes("download")) return "app";
   if (/\.(pdf|pptx)$/i.test(h) || h.startsWith("/") || lab.includes("thesis") || lab.includes("pdf")) return "read";
@@ -644,7 +687,7 @@ export function mediaOf(p) {
 
 // Screenshots of each project's own page (live demo, thesis cover, report or repo card).
 const THUMBS = new Set([
-  "fairgatdann-fairness-aware-graph-attention-domain-adversarial-network-for-icu-mortality",
+  "can-ban", "fairgatdann-fairness-aware-graph-attention-domain-adversarial-network-for-icu-mortality",
   "nutriofast", "jev-command-center", "cassandra", "miss-datrix", "automated-weekly-digest-systems", "jobbajobba", "petal",
   "sequence-based-movie-recommender", "mrgraph-the-graph-based-tutor", "forgemee", "powerpoint-mcp-server",
   "ats-style-job-match-scorer", "heart-disease-risk-prediction-api", "customer-churn-dashboard",
