@@ -215,6 +215,7 @@ function Editor() {
       <p className="mt-3 text-sm leading-relaxed text-slate-200">
         PhD in biotechnology turned data scientist. I build ML and agentic AI systems with a product mindset, so what ships is usable and valuable.
       </p>
+      {CAREER_VIDEO.src && <StoryVideo />}
       <div className="mt-3 flex flex-wrap gap-1.5">
         {[
           ["GitHub", PROFILE.links.github],
@@ -292,7 +293,7 @@ function CanBanLead({ onOpen }) {
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.9, ease, delay: 0.5 }}
-      className="lead-card relative scroll-mt-24 overflow-hidden rounded-2xl border border-white/10 p-4 md:p-6 lg:col-span-8"
+      className="lead-card relative scroll-mt-24 overflow-hidden rounded-2xl border border-white/10 p-4 md:p-6 lg:col-span-7"
     >
       <div className="flex flex-wrap items-center gap-3">
         <span className="rounded-full bg-cyan-300/15 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-cyan-200">
@@ -308,7 +309,7 @@ function CanBanLead({ onOpen }) {
         so anyone can follow it from the first sticky note to evaluation.
       </p>
 
-      <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-black">
+      <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-[#eef1f6]">
         <button onClick={() => onOpen(s.slug, "lead")} className="group block w-full" aria-label="Open Can Ban">
           <AnimatePresence mode="wait" initial={false}>
             <motion.img
@@ -319,11 +320,11 @@ function CanBanLead({ onOpen }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="aspect-[16/8] w-full object-cover object-left-top transition duration-500 group-hover:scale-[1.02]"
+              className="aspect-[16/10] w-full object-contain transition duration-500 group-hover:scale-[1.01]"
             />
           </AnimatePresence>
         </button>
-        <div className="flex gap-1.5 overflow-x-auto border-t border-white/10 p-1.5">
+        <div className="flex gap-1.5 overflow-x-auto border-t border-black/10 bg-[#0b0c14] p-1.5">
           {s.images.map((src, i) => (
             <button
               key={src}
@@ -331,7 +332,7 @@ function CanBanLead({ onOpen }) {
               aria-label={`Show screenshot ${i + 1}`}
               className={`h-10 w-16 shrink-0 overflow-hidden rounded-md border transition ${i === shot ? "border-cyan-300" : "border-white/10 opacity-60 hover:opacity-100"}`}
             >
-              <img src={src} alt="" loading="lazy" className="h-full w-full object-cover object-left-top" />
+              <img src={src} alt="" loading="lazy" className="h-full w-full bg-[#eef1f6] object-contain" />
             </button>
           ))}
         </div>
@@ -387,16 +388,12 @@ function StoryVideo() {
   const quartiles = useRef(new Set());
   const [started, setStarted] = useState(false);
   return (
-    <motion.article
-      id="watch"
-      initial={{ opacity: 0, x: 24 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.9, ease, delay: 0.75 }}
-      className="relative scroll-mt-24 overflow-hidden rounded-2xl border border-white/10 bg-black/30 p-4"
-    >
-      <Kicker color="text-cyan-300">My story · 90 s · captions on</Kicker>
-      <h3 className="mt-1.5 font-serif text-xl leading-tight text-white">From Crete to Karolinska</h3>
-      <div className="relative mt-3 overflow-hidden rounded-xl border border-white/10 bg-black">
+    <div id="watch" className="mt-4 scroll-mt-24">
+      <div className="flex items-baseline justify-between gap-2">
+        <h3 className="font-serif text-xl leading-tight text-white">From Crete to Karolinska</h3>
+        <Kicker color="text-slate-500" className="shrink-0">90 s · captions</Kicker>
+      </div>
+      <div className="relative mt-2 overflow-hidden rounded-xl border border-white/10 bg-black">
         <video
           ref={ref}
           controls={started}
@@ -433,7 +430,7 @@ function StoryVideo() {
           </button>
         )}
       </div>
-    </motion.article>
+    </div>
   );
 }
 
@@ -451,9 +448,8 @@ export default function FrontPage({ onOpen }) {
     <section className="mx-auto mt-6 max-w-7xl px-4 md:px-8">
       <div className="grid gap-4 lg:grid-cols-12">
         <CanBanLead onOpen={onOpen} />
-        <div className="flex flex-col gap-4 lg:col-span-4">
+        <div className="flex flex-col gap-4 lg:col-span-5">
           <Upcoming />
-          {CAREER_VIDEO.src && <StoryVideo />}
           <Editor />
         </div>
       </div>
