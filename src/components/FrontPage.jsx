@@ -153,22 +153,23 @@ function Upcoming() {
       initial={{ opacity: 0, x: 24 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.9, ease, delay: 0.7 }}
-      className="relative scroll-mt-24 overflow-hidden rounded-2xl border border-lime-300/20 bg-gradient-to-br from-lime-300/[0.07] via-transparent to-transparent p-4"
+      className="relative scroll-mt-24 overflow-hidden rounded-2xl border border-white/10 bg-black/30 p-4"
     >
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <Kicker color="text-lime-300">
-          {phase === "before" ? "Coming up" : phase === "during" ? "Now on placement" : "Completed"}
+          {phase === "before" ? "Coming up" : phase === "during" ? "Currently at" : "Previously at"}
         </Kicker>
-        <span className="rounded-full bg-lime-300 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-black">
-          Praktik via {UPCOMING.via}
-        </span>
+        <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">via {UPCOMING.via}</span>
       </div>
-      <h3 className="mt-2 font-display text-lg font-bold leading-snug text-white">
-        {UPCOMING.role} praktik at {UPCOMING.org}
-      </h3>
+      <h3 className="mt-2 font-display text-lg font-bold leading-snug text-white">{UPCOMING.org}</h3>
       <p className="mt-0.5 text-xs text-slate-400">
         {UPCOMING.unit} · <span className="font-mono">{fmt(start)} – {fmt(end)}</span>
       </p>
+      <div className="mt-2.5 flex flex-wrap gap-1">
+        {UPCOMING.roles.map((r) => (
+          <span key={r} className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-slate-200">{r}</span>
+        ))}
+      </div>
 
       {phase === "before" && (
         <div className="mt-3 flex gap-1.5">
@@ -179,19 +180,12 @@ function Upcoming() {
         </div>
       )}
       {phase === "during" && (
-        <div className="mt-3">
-          <div className="flex justify-between font-mono text-xs text-slate-300">
-            <span>Day {day}</span>
-            <span className="text-slate-500">of {total}</span>
-          </div>
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
-            <motion.div initial={{ width: 0 }} animate={{ width: `${(day / total) * 100}%` }} transition={{ duration: 1.2, ease }} className="h-full rounded-full bg-lime-300" />
-          </div>
+        <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/10">
+          <motion.div initial={{ width: 0 }} animate={{ width: `${(day / total) * 100}%` }} transition={{ duration: 1.2, ease }} className="h-full rounded-full bg-lime-300/70" />
         </div>
       )}
 
       <p className="mt-3 text-[13px] leading-relaxed text-slate-300">{UPCOMING.summary}</p>
-      <p className="mt-2 text-[11px] leading-snug text-slate-500">{UPCOMING.viaNote}</p>
     </motion.article>
   );
 }
@@ -280,28 +274,128 @@ function Numbers() {
   );
 }
 
-function LeadVideo() {
+const CANBAN_FEATURES = [
+  "Ideas travel from staff to manager to verksamhetsutveckling to project, visible to everyone",
+  "Value × feasibility matrix where everyone scores and the card shows how much people agree",
+  "Portfolio playground, roadmap and benefit follow-up for each period",
+  "“Finns det redan?”: a Swedish language model finds similar ideas while typing",
+];
+
+function CanBanLead({ onOpen }) {
+  const s = STORIES.find((x) => x.slug === "can-ban");
+  const [shot, setShot] = useState(0);
+  const post = s.links.find((l) => l.href.includes("linkedin.com"));
+  return (
+    <motion.article
+      id="can-ban"
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.9, ease, delay: 0.5 }}
+      className="lead-card relative scroll-mt-24 overflow-hidden rounded-2xl border border-white/10 p-4 md:p-6 lg:col-span-8"
+    >
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="rounded-full bg-cyan-300/15 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-cyan-200">
+          New · Karolinska
+        </span>
+        <Kicker color="text-slate-500">Tema ARM · AI & verksamhetsutveckling</Kicker>
+      </div>
+      <h2 className="mt-3 max-w-3xl font-serif text-3xl leading-[1.02] text-white md:text-4xl">
+        Can Ban: <em className="text-cyan-200">tillsammans can vi</em>
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300 md:text-[15px]">
+        A shared kanban and portfolio tool for healthcare, delivered end to end. Every need and idea from the units lands in one place,
+        so anyone can follow it from the first sticky note to evaluation.
+      </p>
+
+      <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-black">
+        <button onClick={() => onOpen(s.slug, "lead")} className="group block w-full" aria-label="Open Can Ban">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.img
+              key={s.images[shot]}
+              src={s.images[shot]}
+              alt={`Can Ban screenshot ${shot + 1}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="aspect-[16/8] w-full object-cover object-left-top transition duration-500 group-hover:scale-[1.02]"
+            />
+          </AnimatePresence>
+        </button>
+        <div className="flex gap-1.5 overflow-x-auto border-t border-white/10 p-1.5">
+          {s.images.map((src, i) => (
+            <button
+              key={src}
+              onClick={() => setShot(i)}
+              aria-label={`Show screenshot ${i + 1}`}
+              className={`h-10 w-16 shrink-0 overflow-hidden rounded-md border transition ${i === shot ? "border-cyan-300" : "border-white/10 opacity-60 hover:opacity-100"}`}
+            >
+              <img src={src} alt="" loading="lazy" className="h-full w-full object-cover object-left-top" />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <div>
+          <Kicker color="text-slate-500">Philosophy</Kicker>
+          <dl className="mt-2 space-y-2">
+            {s.philosophy.map(([t, d]) => (
+              <div key={t}>
+                <dt className="text-sm font-semibold text-white">{t}</dt>
+                <dd className="text-[13px] leading-snug text-slate-400">{d}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div>
+          <Kicker color="text-slate-500">Key features</Kicker>
+          <ul className="mt-2 space-y-2">
+            {CANBAN_FEATURES.map((f) => (
+              <li key={f} className="flex gap-2 text-[13px] leading-snug text-slate-300">
+                <span className="text-cyan-300">→</span>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="mt-5 flex flex-wrap gap-2">
+        <button onClick={() => onOpen(s.slug, "lead")} className="btn-solid bg-white text-black hover:bg-slate-200">
+          Read the full story →
+        </button>
+        {post && (
+          <a
+            href={post.href}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => track("outbound_click", { link: "canban_linkedin_post" })}
+            className="btn-ghost"
+          >
+            LinkedIn post ↗
+          </a>
+        )}
+      </div>
+    </motion.article>
+  );
+}
+
+function StoryVideo() {
   const ref = useRef(null);
   const quartiles = useRef(new Set());
   const [started, setStarted] = useState(false);
   return (
     <motion.article
       id="watch"
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.9, ease, delay: 0.5 }}
-      className="lead-card relative scroll-mt-24 overflow-hidden rounded-2xl border border-white/10 p-4 md:p-5 lg:col-span-8"
+      initial={{ opacity: 0, x: 24 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.9, ease, delay: 0.75 }}
+      className="relative scroll-mt-24 overflow-hidden rounded-2xl border border-white/10 bg-black/30 p-4"
     >
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="flex items-center gap-2 rounded-full bg-cyan-300/15 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-widest text-cyan-200">
-          ▶ Start here
-        </span>
-        <Kicker color="text-slate-500">Intro video · 90 seconds · captions on</Kicker>
-      </div>
-      <h2 className="mt-3 max-w-3xl font-serif text-3xl leading-[1.02] text-white md:text-4xl">
-        From Crete to Karolinska: <em className="text-cyan-200">my story</em> in 90 seconds
-      </h2>
-      <div className="relative mt-4 overflow-hidden rounded-xl border border-white/10 bg-black">
+      <Kicker color="text-cyan-300">My story · 90 s · captions on</Kicker>
+      <h3 className="mt-1.5 font-serif text-xl leading-tight text-white">From Crete to Karolinska</h3>
+      <div className="relative mt-3 overflow-hidden rounded-xl border border-white/10 bg-black">
         <video
           ref={ref}
           controls={started}
@@ -328,15 +422,12 @@ function LeadVideo() {
         {!started && (
           <button
             onClick={() => ref.current?.play()}
-            className="group absolute inset-0 flex items-end justify-start bg-gradient-to-t from-black/60 via-transparent to-transparent p-4 md:p-6"
+            className="group absolute inset-0 flex items-end justify-start bg-gradient-to-t from-black/60 via-transparent to-transparent p-3"
             aria-label="Play my story, 90 seconds"
           >
-            <span className="flex items-center gap-3 rounded-full bg-white p-1.5 text-black shadow-2xl transition duration-300 group-hover:scale-105 sm:p-2 sm:pr-6">
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-black text-lg text-white sm:h-11 sm:w-11">▶</span>
-              <span className="hidden text-left sm:block">
-                <span className="block font-display text-lg font-bold leading-tight">Play my story</span>
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-600">90 seconds · sound on</span>
-              </span>
+            <span className="flex items-center gap-2 rounded-full bg-white p-1 pr-4 text-black shadow-2xl transition duration-300 group-hover:scale-105">
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-black text-sm text-white">▶</span>
+              <span className="font-display text-sm font-bold">Play my story</span>
             </span>
           </button>
         )}
@@ -354,13 +445,14 @@ export function NowSection() {
   );
 }
 
-export default function FrontPage() {
+export default function FrontPage({ onOpen }) {
   return (
     <section className="mx-auto mt-6 max-w-7xl px-4 md:px-8">
       <div className="grid gap-4 lg:grid-cols-12">
-        <LeadVideo />
+        <CanBanLead onOpen={onOpen} />
         <div className="flex flex-col gap-4 lg:col-span-4">
           <Upcoming />
+          {CAREER_VIDEO.src && <StoryVideo />}
           <Editor />
         </div>
       </div>

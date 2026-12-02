@@ -13,6 +13,7 @@ const LINK_STYLE = {
   code: "bg-white text-black hover:bg-slate-200",
   read: "bg-amber-300 text-black hover:bg-amber-200",
   app: "bg-violet-300 text-black hover:bg-violet-200",
+  post: "bg-sky-300 text-black hover:bg-sky-200",
 };
 
 export default function Article({ slug, origin, onClose, onOpen, openEmbed }) {
@@ -116,6 +117,17 @@ export default function Article({ slug, origin, onClose, onOpen, openEmbed }) {
                 )}
 
                 <p className="dropcap mt-8 text-lg leading-relaxed text-slate-300">{s.impact}</p>
+
+                {s.philosophy && (
+                  <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                    {s.philosophy.map(([t, d]) => (
+                      <div key={t} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                        <div className="font-display font-bold text-white">{t}</div>
+                        <p className="mt-1 text-sm leading-relaxed text-slate-400">{d}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {s.video && (
                   <figure className="mt-8">
